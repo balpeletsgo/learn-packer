@@ -1,0 +1,21 @@
+{
+  "variables": {
+    "version": "latest"
+  },
+  "builders": [{
+    "type": "docker",
+    "image": "ubuntu:22.04",
+    "commit": true
+  }],
+  "provisioners": [{
+    "type": "shell",
+    "inline": [
+      "apt-get update -y"
+    ]
+  }],
+  "post-processors": [{
+    "type": "docker-tag",
+    "repository": "packer-ubuntu",
+    "tag": "{{user `version`}}"
+  }]
+}
